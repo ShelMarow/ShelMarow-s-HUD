@@ -1,4 +1,4 @@
-package net.shelmarow.shel_hud.client.gui;
+package net.shelmarow.shel_hud.client.screen;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -7,18 +7,17 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.shelmarow.shel_hud.client.hud.renderer.MainHUDRenderer;
 import net.shelmarow.shel_hud.config.HUDConfig;
 
 @OnlyIn(Dist.CLIENT)
-public class PositionSettingScreen extends Screen {
-    //对齐位置、状态条和物品栏位置
-
+public class SizeSettingScreen extends Screen {
+    //状态条宽度设置、尺寸调整
     private final Screen parent;
-    private final HUDConfig.HUDPosition[] positions = HUDConfig.HUDPosition.values();
-    private EditBox statusBarX,statusBarY,hotBarX,hotBarY;
+    private EditBox pixPerHealth,maxHealthWidth,pixPerMana,maxManaWidth,pixPerStamina,maxStaminaWidth;
 
-    public PositionSettingScreen(Screen parent) {
-        super(Component.translatable("shelmarow_hud.config.position_setting"));
+    public SizeSettingScreen(Screen parent) {
+        super(Component.translatable("shelmarow_hud.config.size_setting"));
         this.parent = parent;
     }
 
@@ -31,19 +30,14 @@ public class PositionSettingScreen extends Screen {
         int topY = 40;
         int bottomY = this.height - 25;
 
-        Component position = HUDConfig.HUD_POSITION.get().getName();
-        addRenderableWidget(Button.builder(Component.translatable("shelmarow_hud.config.position").append(position),b->{
-            int index = (HUDConfig.HUD_POSITION.get().ordinal() + 1) % positions.length;
-            HUDConfig.HUD_POSITION.set(positions[index]);
-            HUDConfig.HUD_POSITION.save();
-            b.setMessage(Component.translatable("shelmarow_hud.config.position").append(positions[index].getName()));
-        }).bounds(centerX - 160 - 10, topY, 160, 20).build());
+        pixPerHealth = addEditBox(centerX - 80 - 10, topY + 30,Component.translatable("shelmarow_hud.config.pix_per_health"),String.valueOf(HUDConfig.PIX_PER_HEALTH.get()),false);
+        maxHealthWidth = addEditBox(centerX + 80 + 10, topY + 30,Component.translatable("shelmarow_hud.config.max_health_width"),String.valueOf(HUDConfig.MAX_HEALTH_WIDTH.get()),true);
 
-        statusBarX = addEditBox(centerX - 80 - 10, topY + 30,Component.translatable("shelmarow_hud.config.bar_offset_x"),String.valueOf(HUDConfig.BAR_OFFSET_X.get()),true);
-        statusBarY = addEditBox(centerX + 80 + 10, topY + 30,Component.translatable("shelmarow_hud.config.bar_offset_y"),String.valueOf(HUDConfig.BAR_OFFSET_Y.get()),true);
+        pixPerMana = addEditBox(centerX - 80 - 10, topY + 60,Component.translatable("shelmarow_hud.config.pix_per_mana"),String.valueOf(HUDConfig.PIX_PER_EXP.get()),false);
+        maxManaWidth = addEditBox(centerX + 80 + 10, topY + 60,Component.translatable("shelmarow_hud.config.max_mana_width"),String.valueOf(HUDConfig.MAX_MANA_WIDTH.get()),true);
 
-        hotBarX = addEditBox(centerX - 80 - 10, topY + 60,Component.translatable("shelmarow_hud.config.hotbar_offset_x"),String.valueOf(HUDConfig.HOTBAR_OFFSET_X.get()),true);
-        hotBarY = addEditBox(centerX + 80 + 10, topY + 60,Component.translatable("shelmarow_hud.config.hotbar_offset_y"),String.valueOf(HUDConfig.HOTBAR_OFFSET_Y.get()),true);
+        pixPerStamina = addEditBox(centerX - 80 - 10, topY + 90,Component.translatable("shelmarow_hud.config.pix_per_stamina"),String.valueOf(HUDConfig.PIX_PER_STAMINA.get()),false);
+        maxStaminaWidth = addEditBox(centerX + 80 + 10, topY + 90,Component.translatable("shelmarow_hud.config.max_stamina_width"),String.valueOf(HUDConfig.MAX_STAMINA_WIDTH.get()),true);
 
         addRenderableWidget(Button.builder(Component.translatable("shelmarow_hud.config.save"), b->{
             applyChange();
@@ -62,13 +56,18 @@ public class PositionSettingScreen extends Screen {
     }
 
     public void applyChange(){
-        HUDConfig.BAR_OFFSET_X.set(Integer.valueOf(statusBarX.getValue()));
-        HUDConfig.BAR_OFFSET_Y.set(Integer.valueOf(statusBarY.getValue()));
+        HUDConfig.PIX_PER_HEALTH.set(Double.parseDouble(pixPerHealth.getValue()));
+        HUDConfig.MAX_HEALTH_WIDTH.set(Integer.valueOf(maxHealthWidth.getValue()));
 
-        HUDConfig.HOTBAR_OFFSET_X.set(Integer.valueOf(hotBarX.getValue()));
-        HUDConfig.HOTBAR_OFFSET_Y.set(Integer.valueOf(hotBarY.getValue()));
+        HUDConfig.PIX_PER_EXP.set(Double.parseDouble(pixPerMana.getValue()));
+        HUDConfig.MAX_MANA_WIDTH.set(Integer.valueOf(maxManaWidth.getValue()));
+
+        HUDConfig.PIX_PER_STAMINA.set(Double.parseDouble(pixPerStamina.getValue()));
+        HUDConfig.MAX_STAMINA_WIDTH.set(Integer.valueOf(maxStaminaWidth.getValue()));
 
         HUDConfig.CLIENT_CONFIG.save();
+
+        MainHUDRenderer.getInstance().reflashElements();
     }
 
 

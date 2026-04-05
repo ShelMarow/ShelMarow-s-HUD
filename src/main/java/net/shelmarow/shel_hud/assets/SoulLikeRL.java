@@ -1,4 +1,4 @@
-package net.shelmarow.shel_hud.client.hud;
+package net.shelmarow.shel_hud.assets;
 
 import net.minecraft.resources.ResourceLocation;
 import net.shelmarow.shel_hud.ShelMarowHUD;

@@ -51,10 +51,22 @@ minecraft {
             args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
         }
     }
+    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
 }
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
+    mavenCentral()
+
+    maven {
+        url "https://repo.spongepowered.org/repository/maven-public/"
+    }
+    maven {
+        url "https://cursemaven.com"
+        content {
+            includeGroup "curse.maven"
+        }
+    }
      flatDir {
          dir 'libs'
      }
@@ -67,29 +79,15 @@ mixin {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
-    implementation fg.deobf('libs:irons_spellbooks:4.0.11')
+    implementation fg.deobf("curse.maven:epic-fight-mod-405076:7617763-sources-7617764")
+
+    implementation fg.deobf('libs:ParCool:3.4.3.3')
+    implementation fg.deobf('libs:goety:2.5.50.2')
+    implementation fg.deobf('libs:irons_spellbooks:3.15.4')
     implementation fg.deobf('libs:player_animation_lib:1.0.2')
-    implementation fg.deobf('libs:geckolib:4.8.2')
-    implementation fg.deobf('libs:caelus:3.2.0')
-
-    implementation fg.deobf('libs:epicfight:20.13.3')
-
-    implementation fg.deobf('libs:oculus:1.8.0')
-    implementation fg.deobf('libs:embeddium:0.3.31')
-
-    implementation fg.deobf('libs:ba_bt:3.0.0')
-    implementation fg.deobf('libs:cataclysm:3.16')
-    implementation fg.deobf('libs:CombatEvolution:1.0.1')
     implementation fg.deobf('libs:curios:5.14.1')
-    implementation fg.deobf('libs:epic_fight_avalon:20.12.3.2')
-    implementation fg.deobf('libs:invincible:20.13.5.0')
-    implementation fg.deobf('libs:lionfishapi:2.4')
-    implementation fg.deobf('libs:Nightfall:3.0')
-    implementation fg.deobf('libs:nightfall_invade:1.0.3')
-    implementation fg.deobf('libs:tcr_bosses:1.0.0')
+    implementation fg.deobf('libs:geckolib:4.8.3')
 
-    //implementation fg.deobf('libs:aquamirae:6.1.2')
-    //implementation fg.deobf('libs:obscure_api:18')
 
     implementation 'org.spongepowered:mixin:0.8.5'
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'

@@ -7,8 +7,8 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.shelmarow.shel_hud.client.screen.HUDConfigScreen;
 import net.shelmarow.shel_hud.config.HUDConfig;
-import net.shelmarow.shel_hud.client.gui.HUDConfigScreen;
 import org.slf4j.Logger;
 
 @Mod(ShelMarowHUD.MOD_ID)
@@ -20,11 +20,10 @@ public class ShelMarowHUD {
         IEventBus modEventBus = context.getModEventBus();
         MinecraftForge.EVENT_BUS.register(this);
 
-        context.registerExtensionPoint(
-                ConfigScreenHandler.ConfigScreenFactory.class,() ->
-                        new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) ->
-                                new HUDConfigScreen(parent)
-                        )
+        context.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,() ->
+                new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) ->
+                        new HUDConfigScreen(parent)
+                )
         );
         
         context.registerConfig(ModConfig.Type.CLIENT, HUDConfig.CLIENT_CONFIG, "shelmarow_hud_client.toml");

@@ -1,32 +1,51 @@
 package net.shelmarow.shel_hud.config;
 
-import net.minecraft.network.chat.Component;
 import net.minecraftforge.common.ForgeConfigSpec;
+import net.shelmarow.shel_hud.client.hud.Anchor;
+import net.shelmarow.shel_hud.client.hud.ExpBarType;
+import net.shelmarow.shel_hud.client.hud.FoodBarType;
 
 public class HUDConfig {
     public static final ForgeConfigSpec CLIENT_CONFIG;
 
     public static final ForgeConfigSpec.BooleanValue HUD_ENABLED;
-    public static final ForgeConfigSpec.EnumValue<StatusBarType> STATUS_BAR_TYPE;
 
     public static final ForgeConfigSpec.BooleanValue ENABLE_STATUS_BAR;
-    public static final ForgeConfigSpec.BooleanValue ENABLE_HOTBAR;
-    public static final ForgeConfigSpec.EnumValue<ShowText> SHOW_TEXT;
-    public static final ForgeConfigSpec.BooleanValue HOTBAR_AVOID;
+    public static final ForgeConfigSpec.BooleanValue ENABLE_STATUS_INFO;
+    public static final ForgeConfigSpec.BooleanValue ENABLE_AIR_BAR;
+    public static final ForgeConfigSpec.BooleanValue ENABLE_MOUNT_BAR;
+    public static final ForgeConfigSpec.BooleanValue DISPLAY_NAME;
+    public static final ForgeConfigSpec.BooleanValue DISPLAY_HEALTH_VALUE;
     public static final ForgeConfigSpec.BooleanValue BOSS_BAR_INVERT;
     public static final ForgeConfigSpec.IntValue BOSS_BAR_Y_OFFSET;
 
-    public static final ForgeConfigSpec.EnumValue<HUDPosition> HUD_POSITION;
+    public static final ForgeConfigSpec.EnumValue<Anchor> BAR_ANCHOR;
+    public static final ForgeConfigSpec.DoubleValue BAR_SCALE;
     public static final ForgeConfigSpec.IntValue BAR_OFFSET_X;
     public static final ForgeConfigSpec.IntValue BAR_OFFSET_Y;
-    public static final ForgeConfigSpec.IntValue HOTBAR_OFFSET_X;
-    public static final ForgeConfigSpec.IntValue HOTBAR_OFFSET_Y;
 
-    public static final ForgeConfigSpec.DoubleValue BAR_SCALE;
-    public static final ForgeConfigSpec.DoubleValue HOTBAR_SCALE;
+    public static final ForgeConfigSpec.EnumValue<Anchor> INFO_ANCHOR;
+    public static final ForgeConfigSpec.DoubleValue INFO_SCALE;
+    public static final ForgeConfigSpec.IntValue INFO_OFFSET_X;
+    public static final ForgeConfigSpec.IntValue INFO_OFFSET_Y;
+
+    public static final ForgeConfigSpec.EnumValue<Anchor> AIR_ANCHOR;
+    public static final ForgeConfigSpec.DoubleValue AIR_SCALE;
+    public static final ForgeConfigSpec.IntValue AIR_OFFSET_X;
+    public static final ForgeConfigSpec.IntValue AIR_OFFSET_Y;
+
+    public static final ForgeConfigSpec.EnumValue<Anchor> MOUNT_ANCHOR;
+    public static final ForgeConfigSpec.DoubleValue MOUNT_SCALE;
+    public static final ForgeConfigSpec.IntValue MOUNT_OFFSET_X;
+    public static final ForgeConfigSpec.IntValue MOUNT_OFFSET_Y;
+
+
+    public static final ForgeConfigSpec.EnumValue<ExpBarType> EXP_BAR_TYPE;
+    public static final ForgeConfigSpec.EnumValue<FoodBarType> FOOD_BAR_TYPE;
+
     public static final ForgeConfigSpec.DoubleValue PIX_PER_HEALTH;
     public static final ForgeConfigSpec.IntValue MAX_HEALTH_WIDTH;
-    public static final ForgeConfigSpec.DoubleValue PIX_PER_MANA;
+    public static final ForgeConfigSpec.DoubleValue PIX_PER_EXP;
     public static final ForgeConfigSpec.IntValue MAX_MANA_WIDTH;
     public static final ForgeConfigSpec.DoubleValue PIX_PER_STAMINA;
     public static final ForgeConfigSpec.IntValue MAX_STAMINA_WIDTH;
@@ -40,28 +59,36 @@ public class HUDConfig {
                 .comment("是否启用HUD")
                 .define("hud_enabled", true);
 
-        STATUS_BAR_TYPE = builder
-                .comment("状态条风格")
-                .defineEnum("status_bar_type", StatusBarType.SOUL_LIKE);
-
         ENABLE_STATUS_BAR = builder
                 .comment("显示状态条")
                 .define("enable_status_bar", true);
 
-        ENABLE_HOTBAR = builder
-                .comment("显示物品栏")
-                .define("enable_hotbar", true);
+        ENABLE_STATUS_INFO = builder
+                .comment("显示额外状态信息（护甲值，饱食度、经验值）")
+                .define("enable_status_info", true);
 
-        HUD_POSITION = builder
-                .comment("HUD 显示位置")
-                .defineEnum("position", HUDPosition.TOP_LEFT);
+        ENABLE_MOUNT_BAR = builder
+                .comment("显示骑乘实体血量信息")
+                .define("enable_mount_bar", true);
 
-        SHOW_TEXT = builder
-                .comment("文字显示")
-                .defineEnum("show_text", ShowText.NAME_AND_VALUE);
+        ENABLE_AIR_BAR = builder
+                .comment("显示氧气条")
+                .define("enable_air_bar", true);
+
+        DISPLAY_NAME = builder
+                .comment("显示玩家名称")
+                .define("display_name", true);
+
+        DISPLAY_HEALTH_VALUE = builder
+                .comment("显示血量数字")
+                .define("display_health_value", true);
+
+        BAR_ANCHOR = builder
+                .comment("BAR 对齐位置")
+                .defineEnum("bar_anchor", Anchor.TOP_LEFT);
 
         BAR_SCALE = builder
-                .comment("BAR 尺寸")
+                .comment("BAR 缩放")
                 .defineInRange("bar_scale", 1.0, 0.0, 10.0);
 
         BAR_OFFSET_X = builder
@@ -72,37 +99,77 @@ public class HUDConfig {
                 .comment("BAR Y偏移位置")
                 .defineInRange("bar_offsetY", 0, -Integer.MAX_VALUE, Integer.MAX_VALUE);
 
-        HOTBAR_SCALE = builder
-                .comment("HOTBAR 尺寸")
-                .defineInRange("hotbar_scale", 1.0, 0.0, 10.0);
+        INFO_ANCHOR = builder
+                .comment("玩家信息 对齐位置")
+                .defineEnum("info_anchor", Anchor.TOP_LEFT);
 
-        HOTBAR_OFFSET_X = builder
-                .comment("HOTBAR X偏移位置")
-                .defineInRange("hotbar_offsetX", 30, -Integer.MAX_VALUE, Integer.MAX_VALUE);
+        INFO_SCALE = builder
+                .comment("玩家信息 缩放")
+                .defineInRange("info_scale", 1.0, 0.0, 10.0);
 
-        HOTBAR_OFFSET_Y = builder
-                .comment("HOTBAR Y偏移位置")
-                .defineInRange("hotbar_offsetY", 0, -Integer.MAX_VALUE, Integer.MAX_VALUE);
+        INFO_OFFSET_X = builder
+                .comment("玩家信息 X偏移")
+                .defineInRange("info_offsetX", 0, -Integer.MAX_VALUE, Integer.MAX_VALUE);
 
-        HOTBAR_AVOID = builder
-                .comment("快捷栏是否会避让状态条（只在位置为top时生效）")
-                .define("hotbar_avoid", false);
+        INFO_OFFSET_Y = builder
+                .comment("玩家信息 Y偏移")
+                .defineInRange("info_offsetY", 54, -Integer.MAX_VALUE, Integer.MAX_VALUE);
+
+        AIR_ANCHOR = builder
+                .comment("氧气条 对齐位置")
+                .defineEnum("air_anchor", Anchor.BOTTOM_CENTER);
+
+        AIR_SCALE = builder
+                .comment("氧气条 缩放")
+                .defineInRange("air_scale", 1.0, 0.0, 10.0);
+
+        AIR_OFFSET_X = builder
+                .comment("氧气条 X偏移位置")
+                .defineInRange("air_offsetX", -61, -Integer.MAX_VALUE, Integer.MAX_VALUE);
+
+        AIR_OFFSET_Y = builder
+                .comment("氧气条 Y偏移位置")
+                .defineInRange("air_offsetY", -36, -Integer.MAX_VALUE, Integer.MAX_VALUE);
+
+        MOUNT_ANCHOR = builder
+                .comment("骑乘生物血量 对齐位置")
+                .defineEnum("mount_anchor", Anchor.TOP_LEFT);
+
+        MOUNT_SCALE = builder
+                .comment("骑乘生物血量 缩放")
+                .defineInRange("mount_scale", 1.0, 0.0, 10.0);
+
+        MOUNT_OFFSET_X = builder
+                .comment("骑乘生物血量 X偏移位置")
+                .defineInRange("mount_offsetX", 2, -Integer.MAX_VALUE, Integer.MAX_VALUE);
+
+        MOUNT_OFFSET_Y = builder
+                .comment("骑乘生物血量 Y偏移位置")
+                .defineInRange("mount_offsetY", 100, -Integer.MAX_VALUE, Integer.MAX_VALUE);
+
+        EXP_BAR_TYPE = builder
+                .comment("经验条兼容替换类型")
+                .defineEnum("exp_bar_type", ExpBarType.EXP);
+
+        FOOD_BAR_TYPE = builder
+                .comment("饱食度条兼容替换类型")
+                .defineEnum("food_bar_type", FoodBarType.FOOD);
 
         PIX_PER_HEALTH = builder
                 .comment("每点生命值所占的像素宽度")
-                .defineInRange("pix_per_health", 6D, 0.1D, Integer.MAX_VALUE);
+                .defineInRange("pix_per_health", 10D, 0.1D, Integer.MAX_VALUE);
 
         MAX_HEALTH_WIDTH = builder
                 .comment("生命值条的最大宽度")
-                .defineInRange("max_health_width", 420, 6, Integer.MAX_VALUE);
+                .defineInRange("max_health_width", 380, 24, Integer.MAX_VALUE);
 
-        PIX_PER_MANA = builder
-                .comment("每点魔力值所占的像素宽度")
-                .defineInRange("pix_per_mana", 0.8D, 0.1D, Integer.MAX_VALUE);
+        PIX_PER_EXP = builder
+                .comment("每点经验值所占的像素宽度")
+                .defineInRange("pix_per_mana", 8D, 0.1D, Integer.MAX_VALUE);
 
         MAX_MANA_WIDTH = builder
                 .comment("魔力值条的最大宽度")
-                .defineInRange("max_mana_width", 380, 6, Integer.MAX_VALUE);
+                .defineInRange("max_mana_width", 340, 20, Integer.MAX_VALUE);
 
         PIX_PER_STAMINA = builder
                 .comment("每点耐力值所占的像素宽度")
@@ -110,7 +177,7 @@ public class HUDConfig {
 
         MAX_STAMINA_WIDTH = builder
                 .comment("耐力值条的最大宽度")
-                .defineInRange("max_stamina_width", 340, 6, Integer.MAX_VALUE);
+                .defineInRange("max_stamina_width", 300, 20, Integer.MAX_VALUE);
 
         BOSS_BAR_INVERT = builder
                 .comment("反转BOSS血条的垂直位置")
@@ -124,61 +191,4 @@ public class HUDConfig {
         CLIENT_CONFIG = builder.build();
     }
 
-    public enum HUDPosition {
-        TOP_LEFT(Component.translatable("shelmarow_hud.config.position.top_left")),
-        TOP_RIGHT(Component.translatable("shelmarow_hud.config.position.top_right")),
-        BOTTOM_LEFT(Component.translatable("shelmarow_hud.config.position.bottom_left")),
-        BOTTOM_RIGHT(Component.translatable("shelmarow_hud.config.position.bottom_right")),;
-
-        private final Component name;
-
-        HUDPosition(Component name) {
-            this.name = name;
-        }
-
-        public Component getName() {
-            return name;
-        }
-
-        public boolean isRightAligned() {
-            return this == TOP_RIGHT || this == BOTTOM_RIGHT;
-        }
-
-        public boolean isBottom() {
-            return this == BOTTOM_LEFT || this == BOTTOM_RIGHT;
-        }
-    }
-
-    public enum ShowText{
-        NONE(Component.translatable("shelmarow_hud.config.show_text.none")),
-        NAME(Component.translatable("shelmarow_hud.config.show_text.name")),
-        VALUE(Component.translatable("shelmarow_hud.config.show_text.value")),
-        NAME_AND_VALUE(Component.translatable("shelmarow_hud.config.show_text.name_and_value")),;
-
-        private final Component name;
-
-        ShowText(Component name) {
-            this.name = name;
-        }
-
-        public Component getName() {
-            return name;
-        }
-    }
-
-    public enum StatusBarType{
-        SIMPLE(Component.translatable("shelmarow_hud.status_bar_type.simple")),
-        SOUL_LIKE(Component.translatable("shelmarow_hud.status_bar_type.soul_like")),
-        ;
-
-        private final Component name;
-
-        StatusBarType(Component name) {
-            this.name = name;
-        }
-
-        public Component getName() {
-            return name;
-        }
-    }
 }
