@@ -97,7 +97,9 @@ public class MainHUDRenderer implements IGuiOverlay {
         if(HUDConfig.HUD_ENABLED.get() && !(Minecraft.getInstance().screen instanceof PositionSettingScreen)){
             //渲染所有HUDElement
             for(HUDElement element : elements.values()) {
-                element.render(guiGraphics, partialTick);
+                if(element.shouldRender()){
+                    element.render(guiGraphics, partialTick);
+                }
             }
         }
     }

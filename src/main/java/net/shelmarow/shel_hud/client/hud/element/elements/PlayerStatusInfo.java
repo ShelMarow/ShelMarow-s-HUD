@@ -25,8 +25,8 @@ public class PlayerStatusInfo extends HUDElement {
 
     private int expLevel = 0;
     private int lastExpLevel = 0;
-    private float expProgress = 1F;
-    private float expTransition = 1F;
+    private float expProgress = 0F;
+    private float expTransition = 0F;
     private long lastExpSyncTime = 0;
 
     public PlayerStatusInfo() {
@@ -103,10 +103,13 @@ public class PlayerStatusInfo extends HUDElement {
     }
 
     @Override
+    public boolean shouldRender() {
+        return !MC.options.renderDebug && MC.player != null && !MC.player.isSpectator() && HUDConfig.ENABLE_STATUS_INFO.get();
+    }
+
+    @Override
     public void render(GuiGraphics guiGraphics, float partialTick) {
-        if(HUDConfig.ENABLE_STATUS_INFO.get() || MC.screen instanceof PositionSettingScreen){
-            renderInfo(guiGraphics);
-        }
+        renderInfo(guiGraphics);
     }
 
     @Override

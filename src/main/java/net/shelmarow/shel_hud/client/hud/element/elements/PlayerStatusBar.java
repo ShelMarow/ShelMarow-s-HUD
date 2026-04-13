@@ -248,15 +248,15 @@ public class PlayerStatusBar extends HUDElement {
     }
 
     @Override
+    public boolean shouldRender(){
+        return !MC.options.renderDebug && MC.player != null && !MC.player.isSpectator() && HUDConfig.ENABLE_STATUS_BAR.get();
+    }
+
+    @Override
     public void render(GuiGraphics guiGraphics, float partialTick) {
-        if(MC.options.renderDebug){
-            return;
-        }
-        if(HUDConfig.ENABLE_STATUS_BAR.get() || MC.screen instanceof PositionSettingScreen){
-            RenderSystem.enableBlend();
-            renderClassic(guiGraphics, partialTick);
-            RenderSystem.disableBlend();
-        }
+        RenderSystem.enableBlend();
+        renderClassic(guiGraphics, partialTick);
+        RenderSystem.disableBlend();
     }
 
     @Override
@@ -304,13 +304,16 @@ public class PlayerStatusBar extends HUDElement {
         int nameX = 50;
         String name = "Player";
         if(HUDConfig.DISPLAY_NAME.get()){
+            int color = 0xFFFFFF;
             if (player != null) {
                 name = player.getName().getString();
+                color = player.isCreative() ? 0xFFD700 : color;
             }
-            guiGraphics.drawString(MC.font, name, nameX, 12, 0xFFFFFF,true);
+            guiGraphics.drawString(MC.font, name, nameX, 12, color,true);
         }
 
-        if(HUDConfig.DISPLAY_HEALTH_VALUE.get()){//血量
+        if(HUDConfig.DISPLAY_HEALTH_VALUE.get()){
+            //血量
             float health = 20;
             float maxHealth = 20;
             if(player != null) {

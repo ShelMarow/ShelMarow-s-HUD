@@ -30,8 +30,11 @@ public abstract class HUDElement {
 
     }
 
-    public abstract void init();
+    public boolean shouldRender() {
+        return true;
+    }
 
+    public abstract void init();
 
     public abstract void tick();
 

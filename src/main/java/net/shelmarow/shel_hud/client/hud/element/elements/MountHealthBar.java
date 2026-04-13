@@ -69,60 +69,63 @@ public class MountHealthBar extends HUDElement {
     }
 
     @Override
+    public boolean shouldRender(){
+        return HUDConfig.ENABLE_MOUNT_BAR.get() && MC.player != null && MC.player.getVehicle() instanceof LivingEntity;
+    }
+
+    @Override
     public void render(GuiGraphics guiGraphics, float partialTick) {
-        if(HUDConfig.ENABLE_MOUNT_BAR.get() && MC.player != null && MC.player.getVehicle() instanceof LivingEntity || MC.screen instanceof PositionSettingScreen) {
-            RenderSystem.enableBlend();
-            PoseStack poseStack = guiGraphics.pose();
-            poseStack.pushPose();
-            poseStack.translate(getRenderX(), getRenderY(), 0);
-            poseStack.scale(scale, scale, scale);
+        RenderSystem.enableBlend();
+        PoseStack poseStack = guiGraphics.pose();
+        poseStack.pushPose();
+        poseStack.translate(getRenderX(), getRenderY(), 0);
+        poseStack.scale(scale, scale, scale);
 
-            guiGraphics.blit(HUDResourceLocation.Classic.TEXTURE, 0, 0,0,149, 109,7,256,256);
+        guiGraphics.blit(HUDResourceLocation.Classic.TEXTURE, 0, 0,0,149, 109,7,256,256);
 
-            long currentTime = System.currentTimeMillis();
-            float healthSpeed = healthPercent < healthTransition ? 2 : 4;
-            healthTransition = Mth.approach(
-                    healthTransition, healthPercent,
-                    Math.max(
-                            Math.abs(healthPercent - healthTransition) * healthSpeed * (currentTime - lastHealthSyncTime) / 1000L,
-                            0.1F * (currentTime - lastHealthSyncTime) / 1000L
-                    )
-            );
-            lastHealthSyncTime = currentTime;
-            //过渡
-            if(healthTransition > healthPercent){
-                guiGraphics.blit(HUDResourceLocation.Classic.TEXTURE, 1, 2,1,141, Math.round(100 * healthTransition),3,256,256);
-                guiGraphics.blit(HUDResourceLocation.Classic.TEXTURE, 1, 2,1,145, Math.round(100 * healthPercent),3,256,256);
-            }
-            else if(healthTransition <= healthPercent){
-
-                float alpha = 1F;
-                if(healthTransition < healthPercent){
-                    alpha = 0.25F;
-                }
-                RenderSystem.setShaderColor(1,1,1, alpha);
-                guiGraphics.blit(HUDResourceLocation.Classic.TEXTURE, 1, 2,1,145, Math.round(100 * healthPercent),3,256,256);
-                RenderSystem.setShaderColor(1,1,1,1);
-
-                if(healthTransition < healthPercent){
-                    guiGraphics.blit(HUDResourceLocation.Classic.TEXTURE, 1, 2,1,145, Math.round(100 * healthTransition),3,256,256);
-                }
-            }
-
-            //名称和血量
-            Component name = Component.translatable("entity.minecraft.horse");
-            if(MC.player != null && MC.player.getVehicle() instanceof LivingEntity livingEntity) {
-                name = livingEntity.getDisplayName();
-            }
-            guiGraphics.drawString(MC.font, name,2,-MC.font.lineHeight - 1,0xFFFFFF, true);
-
-            String healthText = "[" + String.format("%.0f", health) + "/" + String.format("%.0f", maxHealth) + "]";
-            guiGraphics.drawString(MC.font, healthText,109 - MC.font.width(healthText),-MC.font.lineHeight - 1,0xFFFFFF, true);
-
-
-            poseStack.popPose();
-            RenderSystem.disableBlend();
+        long currentTime = System.currentTimeMillis();
+        float healthSpeed = healthPercent < healthTransition ? 2 : 4;
+        healthTransition = Mth.approach(
+                healthTransition, healthPercent,
+                Math.max(
+                        Math.abs(healthPercent - healthTransition) * healthSpeed * (currentTime - lastHealthSyncTime) / 1000L,
+                        0.1F * (currentTime - lastHealthSyncTime) / 1000L
+                )
+        );
+        lastHealthSyncTime = currentTime;
+        //过渡
+        if(healthTransition > healthPercent){
+            guiGraphics.blit(HUDResourceLocation.Classic.TEXTURE, 1, 2,1,141, Math.round(100 * healthTransition),3,256,256);
+            guiGraphics.blit(HUDResourceLocation.Classic.TEXTURE, 1, 2,1,145, Math.round(100 * healthPercent),3,256,256);
         }
+        else if(healthTransition <= healthPercent){
+
+            float alpha = 1F;
+            if(healthTransition < healthPercent){
+                alpha = 0.25F;
+            }
+            RenderSystem.setShaderColor(1,1,1, alpha);
+            guiGraphics.blit(HUDResourceLocation.Classic.TEXTURE, 1, 2,1,145, Math.round(100 * healthPercent),3,256,256);
+            RenderSystem.setShaderColor(1,1,1,1);
+
+            if(healthTransition < healthPercent){
+                guiGraphics.blit(HUDResourceLocation.Classic.TEXTURE, 1, 2,1,145, Math.round(100 * healthTransition),3,256,256);
+            }
+        }
+
+        //名称和血量
+        Component name = Component.translatable("entity.minecraft.horse");
+        if(MC.player != null && MC.player.getVehicle() instanceof LivingEntity livingEntity) {
+            name = livingEntity.getDisplayName();
+        }
+        guiGraphics.drawString(MC.font, name,2,-MC.font.lineHeight - 1,0xFFFFFF, true);
+
+        String healthText = "[" + String.format("%.0f", health) + "/" + String.format("%.0f", maxHealth) + "]";
+        guiGraphics.drawString(MC.font, healthText,109 - MC.font.width(healthText),-MC.font.lineHeight - 1,0xFFFFFF, true);
+
+
+        poseStack.popPose();
+        RenderSystem.disableBlend();
     }
 
     @Override

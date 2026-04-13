@@ -13,7 +13,7 @@ public class ModClientEvent {
 
     @SubscribeEvent
     public static void registerGuiOverlays(RegisterGuiOverlaysEvent event) {
-        event.registerAboveAll("main_hud_renderer", MainHUDRenderer.getInstance());
+        event.registerAboveAll("shelmarow_hud_renderer", MainHUDRenderer.getInstance());
     }
 
     @SubscribeEvent

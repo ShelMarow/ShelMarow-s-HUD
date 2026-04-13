@@ -58,25 +58,29 @@ public class WaterBreathBar extends HUDElement {
     }
 
     @Override
+    public boolean shouldRender(){
+        return HUDConfig.ENABLE_AIR_BAR.get() && airPercent < 1F;
+    }
+
+
+    @Override
     public void render(GuiGraphics guiGraphics, float partialTick) {
-        if(HUDConfig.ENABLE_AIR_BAR.get() && airPercent < 1F || MC.screen instanceof PositionSettingScreen){
-            RenderSystem.enableBlend();
-            PoseStack poseStack = guiGraphics.pose();
-            poseStack.pushPose();
-            poseStack.translate(getRenderX(), getRenderY(), 0);
-            poseStack.scale(scale, scale, scale);
+        RenderSystem.enableBlend();
+        PoseStack poseStack = guiGraphics.pose();
+        poseStack.pushPose();
+        poseStack.translate(getRenderX(), getRenderY(), 0);
+        poseStack.scale(scale, scale, scale);
 
-            int textureWidth = 256;
-            int textureHeight = 256;
-            guiGraphics.blit(HUDResourceLocation.Classic.TEXTURE,0,0,0,164,122,8, textureWidth, textureHeight);
+        int textureWidth = 256;
+        int textureHeight = 256;
+        guiGraphics.blit(HUDResourceLocation.Classic.TEXTURE,0,0,0,164,122,8, textureWidth, textureHeight);
 
-            float render = Mth.lerp(partialTick, airTransition, airPercent);
-            guiGraphics.blit(HUDResourceLocation.Classic.TEXTURE,1,1,1,157,Math.round(120 * render),6, textureWidth, textureHeight);
+        float render = Mth.lerp(partialTick, airTransition, airPercent);
+        guiGraphics.blit(HUDResourceLocation.Classic.TEXTURE,1,1,1,157,Math.round(120 * render),6, textureWidth, textureHeight);
 
 
-            poseStack.popPose();
-            RenderSystem.disableBlend();
-        }
+        poseStack.popPose();
+        RenderSystem.disableBlend();
     }
 
 
