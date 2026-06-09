@@ -7,9 +7,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.shelmarow.shel_hud.client.hud.Anchor;
 import net.shelmarow.shel_hud.client.hud.element.HUDElement;
-import net.shelmarow.shel_hud.client.screen.PositionSettingScreen;
 import net.shelmarow.shel_hud.config.HUDConfig;
 
 public class PlayerStatusInfo extends HUDElement {

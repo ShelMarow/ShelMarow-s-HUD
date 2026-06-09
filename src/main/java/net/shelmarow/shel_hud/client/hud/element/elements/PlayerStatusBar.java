@@ -17,24 +17,22 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.MobEffectTextureManager;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.ModList;
+import net.shelmarow.low_core.LowCore;
+import net.shelmarow.low_core.world.capability.attribute.ManaHandler;
 import net.shelmarow.shel_hud.assets.HUDResourceLocation;
-import net.shelmarow.shel_hud.client.hud.Anchor;
 import net.shelmarow.shel_hud.client.hud.ExpBarType;
 import net.shelmarow.shel_hud.client.hud.FoodBarType;
 import net.shelmarow.shel_hud.client.hud.element.HUDElement;
-import net.shelmarow.shel_hud.client.screen.PositionSettingScreen;
 import net.shelmarow.shel_hud.config.HUDConfig;
 import org.joml.Matrix4f;
 import yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch;
@@ -179,7 +177,14 @@ public class PlayerStatusBar extends HUDElement {
         float perExp = HUDConfig.PIX_PER_EXP.get().floatValue();
         float totalExp = lastExpLevel * perExp;
 
-        if(HUDConfig.EXP_BAR_TYPE.get() == ExpBarType.GOETY_MANA && ModList.get().isLoaded(Goety.MOD_ID)){
+        if(HUDConfig.EXP_BAR_TYPE.get() == ExpBarType.LOW_CORE && ModList.get().isLoaded(LowCore.MOD_ID)){
+            expBarType = ExpBarType.LOW_CORE;
+            float maxMana = ManaHandler.getMaxMana(player);
+            float currentMana = ManaHandler.getCurrentMana(player);
+            expRenderPercent = currentMana / maxMana;
+            totalExp = maxMana * perExp;
+        }
+        else if(HUDConfig.EXP_BAR_TYPE.get() == ExpBarType.GOETY_MANA && ModList.get().isLoaded(Goety.MOD_ID)){
             expBarType = ExpBarType.GOETY_MANA;
             ItemStack stack = TotemFinder.FindTotem(MC.player);
             int soulEnergy = 0;
@@ -318,7 +323,7 @@ public class PlayerStatusBar extends HUDElement {
             float maxHealth = 20;
             if(player != null) {
                 health = player.getHealth();
-                player.getMaxHealth();
+                maxHealth = player.getMaxHealth();
             }
             String healthValue = "HP [" + String.format("%.1f", health) + "/" + String.format("%.1f",maxHealth) + "]";
             int healthX = Math.max(maxHealthLength + 45 - MC.font.width(healthValue), nameX + MC.font.width(name) + 10);

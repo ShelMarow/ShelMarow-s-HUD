@@ -5,12 +5,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.shelmarow.shel_hud.assets.HUDResourceLocation;
-import net.shelmarow.shel_hud.client.hud.Anchor;
 import net.shelmarow.shel_hud.client.hud.element.HUDElement;
-import net.shelmarow.shel_hud.client.screen.PositionSettingScreen;
 import net.shelmarow.shel_hud.config.HUDConfig;
 
 public class MountHealthBar extends HUDElement {
